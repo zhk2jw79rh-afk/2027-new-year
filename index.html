@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070817">
+<title>Hello 2027 · A Little Magic</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;background:#070817;color:#fff5dc}
+body{min-height:100svh;overflow:hidden}
+.scene{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#29345f 0%,#11142d 48%,#060713 100%);isolation:isolate}
+.sky{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff4c7;box-shadow:0 0 9px 2px #ffe6a0;animation:twinkle 2.4s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:1;transform:scale(1.9)}}
+.star:nth-child(3n){animation-delay:-1s}.star:nth-child(4n){animation-delay:-1.7s}
+.glow{position:absolute;width:75vw;height:75vw;max-width:560px;max-height:560px;border-radius:50%;background:#e8b95b;filter:blur(100px);opacity:.11}
+.message{z-index:2;text-align:center;max-width:470px;padding:25px 24px;opacity:0;transform:translateY(18px) scale(.96);transition:opacity 1.2s ease .55s,transform 1.2s ease .55s}
+.eyebrow{font: .68rem Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#e9c878}
+h1{font-weight:normal;font-size:clamp(3.5rem,15vw,7rem);line-height:.88;letter-spacing:-.07em;margin:16px 0;color:#fff0c5;text-shadow:0 0 25px #f3c96a77}
+.wish{font-size:clamp(1rem,4vw,1.2rem);line-height:1.65;color:#eee3cb;margin:24px auto 0}
+.credit{font: .7rem Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#d5b76c;margin-top:30px}
+.curtain{position:absolute;z-index:5;top:0;bottom:0;width:51%;background:linear-gradient(90deg,#30091e,#77163b 20%,#4a0c2b 44%,#8b214c 70%,#36091f);box-shadow:inset -18px 0 35px #16041199,0 0 35px #0008;transition:transform 2s cubic-bezier(.72,0,.18,1);overflow:hidden}
+.curtain:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff0b 0 9px,#00000022 14px 26px,#ffffff0a 35px 43px)}
+.curtain:after{content:"";position:absolute;top:0;bottom:0;width:12px;background:linear-gradient(90deg,#e8bb6a,#7a3b36,#e6c477);opacity:.8}
+.left{left:0;border-right:2px solid #c18b50}.left:after{right:0}
+.right{right:0;border-left:2px solid #c18b50}.right:after{left:0}
+.rope{position:absolute;top:49%;width:23px;height:85px;border:2px solid #d7ad62;border-radius:50%}
+.left .rope{right:15px}.right .rope{left:15px}
+#open{position:absolute;opacity:0;pointer-events:none}
+.control{position:absolute;z-index:8;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap;border:1px solid #d9b86e;color:#fff1c9;background:linear-gradient(135deg,#4a1930,#1a1730);border-radius:999px;padding:16px 23px;font:600 .7rem Arial,sans-serif;letter-spacing:.16em;box-shadow:0 8px 30px #0008;cursor:pointer}
+.close-text{display:none}
+#open:checked~.left{transform:translateX(-103%)}
+#open:checked~.right{transform:translateX(103%)}
+#open:checked~.message{opacity:1;transform:translateY(0) scale(1)}
+#open:checked~.control .open-text{display:none}
+#open:checked~.control .close-text{display:inline}
+#open:checked~.fireworks{opacity:1}
+.fireworks{position:absolute;z-index:4;inset:0;pointer-events:none;opacity:0;transition:opacity .3s}
+.burst{position:absolute;left:50%;top:43%;width:5px;height:5px;border-radius:50%;background:transparent;animation:burst 1.8s ease-out infinite}
+.burst:before,.burst:after{content:"";position:absolute;inset:-100px;border-radius:50%;background:radial-gradient(circle,#ffe9a6 0 2px,transparent 3px);background-size:34px 34px;mask-image:radial-gradient(circle,black 0 45%,transparent 70%);animation:scatter 1.8s ease-out infinite}
+.burst:after{transform:rotate(35deg);animation-delay:.25s}
+.b2{left:23%;top:30%;animation-delay:.55s}.b3{left:78%;top:28%;animation-delay:1s}
+@keyframes burst{0%{transform:scale(.1);opacity:0}15%{opacity:1}100%{transform:scale(1.5);opacity:0}}
+@keyframes scatter{0%{transform:scale(.1);opacity:0}20%{opacity:1}100%{transform:scale(1.35);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="scene">
+<div class="sky">
+<i class="star" style="left:8%;top:12%"></i><i class="star" style="left:18%;top:27%"></i><i class="star" style="left:28%;top:9%"></i><i class="star" style="left:39%;top:19%"></i><i class="star" style="left:51%;top:8%"></i><i class="star" style="left:63%;top:16%"></i><i class="star" style="left:76%;top:10%"></i><i class="star" style="left:89%;top:23%"></i><i class="star" style="left:12%;top:52%"></i><i class="star" style="left:31%;top:68%"></i><i class="star" style="left:71%;top:62%"></i><i class="star" style="left:91%;top:53%"></i><i class="star" style="left:47%;top:78%"></i><i class="star" style="left:57%;top:35%"></i><i class="star" style="left:83%;top:76%"></i><i class="star" style="left:5%;top:82%"></i>
+</div><div class="glow"></div>
+<input type="checkbox" id="open">
+<section class="message">
+<div class="eyebrow">A new chapter begins</div>
+<h1>HELLO<br>2027</h1>
+<p class="wish">May this year bring you unexpected happiness, unforgettable memories, big dreams, and little moments worth remembering. Here's to all of us and the adventures ahead.</p>
+<div class="credit">With best wishes · Chamika Dilshan</div>
+</section>
+<div class="curtain left"><span class="rope"></span></div>
+<div class="curtain right"><span class="rope"></span></div>
+<div class="fireworks"><i class="burst"></i><i class="burst b2"></i><i class="burst b3"></i></div>
+<label class="control" for="open"><span class="open-text">✦ &nbsp; OPEN THE MAGIC &nbsp; ✦</span><span class="close-text">✦ &nbsp; CLOSE THE CURTAINS &nbsp; ✦</span></label>
+</main>
+</body>
+</html>
